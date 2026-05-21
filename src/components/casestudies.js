@@ -1,41 +1,11 @@
-import project1 from "../images/B.png";
-import project2 from "../images/C.png";
-import project3 from "../images/D.png";
+import { useState, useEffect } from "react";
+import B from "../images/B.png";
+import C from "../images/C.png";
+import D from "../images/D.png";
 
-const projects = [
-  {
-    id: 1,
-    tag: "EdTech",
-    tagColor: "#ff9800",
-    title: "UI/UX Designer & Front-end Developer",
-    description:
-      "To design a simple and organized web platform where students can easily upload, find, and download academic materials.",
-    image: project1,
-    imageLeft: false,
-  },
-  {
-    id: 2,
-    tag: "EdTech",
-    tagColor: "#2196f3",
-    title: "School Management Dashboard",
-    description:
-      "Schools struggle to manage student records and communication efficiently. Create a centralized dashboard for managing school data.",
-    image: project2,
-    imageLeft: true,
-  },
-  {
-    id: 3,
-    tag: "Finance",
-    tagColor: "#9c27b0",
-    title: "E-Learning Website",
-    description:
-      "Students find it hard to follow online courses due to complex and cluttered platforms. Design a simple and engaging platform for online learning.",
-    image: project3,
-    imageLeft: false,
-  },
-];
+const localImages = [B, C, D];
 
-function CaseStudyCard({ tag, tagColor, title, description, image, imageLeft }) {
+function CaseStudyCard({ tag, tagColor, title, description, image, imageLeft, liveUrl }) {
   return (
     <div className={`card ${imageLeft ? "reverse" : ""}`}>
       <div className="card-text">
@@ -44,7 +14,9 @@ function CaseStudyCard({ tag, tagColor, title, description, image, imageLeft }) 
         </span>
         <h3>{title}</h3>
         <p>{description}</p>
-        <button className="case-btn">View case study →</button>
+        <a href={liveUrl} target="_blank" rel="noreferrer">
+          <button className="case-btn">View case study →</button>
+        </a>
       </div>
       <div className="card-image">
         <img src={image} alt={title} />
@@ -54,6 +26,21 @@ function CaseStudyCard({ tag, tagColor, title, description, image, imageLeft }) 
 }
 
 export default function CaseStudies() {
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://my-api-i3oo.onrender.com/api/projects")
+      .then((res) => res.json())
+      .then((data) => {
+        setProjects(data);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const tagColors = ["#ff9800", "#2196f3", "#9c27b0", "#4caf50"];
+
   return (
     <section className="case-studies" id="case-studies">
       <h2>Case Studies</h2>
@@ -62,9 +49,23 @@ export default function CaseStudies() {
         place. Resources are scattered across WhatsApp groups, emails, and
         different platforms, making studying inefficient.
       </p>
-      {projects.map((project) => (
-        <CaseStudyCard key={project.id} {...project} />
-      ))}
+
+      {loading ? (
+        <p style={{ textAlign: "center" }}>Loading projects...</p>
+      ) : (
+        projects.map((project, index) => (
+          <CaseStudyCard
+            key={project._id}
+            tag={project.techStack?.[0] || "Project"}
+            tagColor={tagColors[index % tagColors.length]}
+            title={project.title}
+            description={project.description}
+            image={localImages[index % localImages.length]}
+            imageLeft={index % 2 !== 0}
+            liveUrl={project.liveUrl}
+          />
+        ))
+      )}
     </section>
   );
 }
