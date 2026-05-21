@@ -1,0 +1,100 @@
+.case-studies {
+  padding: 80px 40px;
+  background-color: #ffffff;
+}
+
+.case-studies h2 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  max-width: 500px;
+  margin: 0 auto 60px auto;
+  line-height: 1.7;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.card.reverse {
+  flex-direction: row-reverse;
+}
+
+.card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tag {
+  display: inline-block;
+  color: white;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.card-text h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card-text p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+}
+
+.case-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.case-btn:hover {
+  background-color: #43a047;
+}
+
+.card-image img {
+  width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .case-studies {
+    padding: 48px 20px;
+  }
+
+  .card {
+    flex-direction: column !important;
+    gap: 24px;
+  }
+
+  .card.reverse {
+    flex-direction: column !important;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 220px;
+  }
+}
